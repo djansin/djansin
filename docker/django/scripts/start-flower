@@ -126,9 +126,10 @@ main() {
 
     # Start Flower in the foreground. The broker URL is read from settings by
     # default; we pass it explicitly so the worker and Flower always agree.
-    celery -A "${PROJECT_NAME}" flower \
-        --port=5555 \
+    celery -A "${PROJECT_NAME}" \
         --broker="${CELERY_BROKER_URL}" \
+        flower \
+        --port=5555 \
         --basic_auth="${FLOWER_USER}:${FLOWER_PASSWORD}"
 }
 
