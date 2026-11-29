@@ -774,3 +774,33 @@ class InvalidType(ValidErrorDefinition):
         Passes all arguments to the parent class constructor.
         """
         super().__init__(message_template, **kwds)
+
+
+class ValidationFailed(ValidErrorDefinition):
+    """A field or value failed validation.
+
+    Generic validation failure used when a more specific definition is
+    not available. Carries the offending field name in the ``field``
+    context parameter so that the formatted message can identify it.
+
+    The ``field`` value is expected to be a translated lazy proxy (the
+    callers pass ``_t("field_name")``); it is interpolated into the
+    template as-is, preserving translation at render time.
+
+    Attributes:
+        code: ``"VALID:FAILED"``
+        http_status: 422 Unprocessable Entity
+        message_template: ``"Validation failed for: {field}."``
+        is_retryable: False
+
+    Example:
+        >>> from django.utils.translation import gettext_lazy as _t
+        >>> error = ValidationFailed(field=_t("email"))
+        >>> error.message
+        'Validation failed for: email.'
+    """
+
+    code = "VALID:FAILED"
+    http_status = 422
+    message_template = _n("Validation failed for: {field}.")
+    is_retryable = False
