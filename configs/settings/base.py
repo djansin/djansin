@@ -37,6 +37,10 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 
 # Application definition
 
+SYSTEM_APPS = [
+    "daphne",
+]
+
 DJANGO_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -69,7 +73,10 @@ PROJECT_APPS = [
     # PROJECT APPS
 ]
 
-INSTALLED_APPS = DJANGO_APPS + THIRD_APPS + CONTRIB_APPS + PACKAGE_APPS + PROJECT_APPS
+INSTALLED_APPS = (
+    SYSTEM_APPS + DJANGO_APPS + THIRD_APPS + CONTRIB_APPS + PACKAGE_APPS + PROJECT_APPS
+)
+
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -101,6 +108,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "configs.wsgi.application"
+ASGI_APPLICATION = "configs.asgi.application"
 
 
 # Database
