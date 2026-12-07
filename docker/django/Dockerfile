@@ -74,7 +74,7 @@ RUN find /usr/local/bin/maintenance -type f -exec sed -i 's/\r$//' {} \;
 
 # Make all scripts executable and move to PATH
 # This allows running them as commands from anywhere in the container
-RUN chmod +x /usr/local/bin/maintenance/* \
+RUN chmod a+x /usr/local/bin/maintenance/* \
     && mv /usr/local/bin/maintenance/* /usr/local/bin \
     && rmdir /usr/local/bin/maintenance
 
