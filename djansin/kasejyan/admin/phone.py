@@ -20,7 +20,7 @@ class PhoneAdmin(admin.ModelAdmin):
         "number",
         "user",
         "is_verified",
-        "is_blocked_display",
+        "is_blocked",
         "blocked_until",
         "created_at",
     )
@@ -108,7 +108,7 @@ class PhoneAdmin(admin.ModelAdmin):
         return obj.verified_at is not None
 
     @admin.display(boolean=True, description=_t("Blocked"), ordering="blocked_until")
-    def is_blocked_display(self, obj: Phone) -> bool:
+    def is_blocked(self, obj: Phone) -> bool:
         """Whether the contact is currently blocked."""
         return obj.blocked_until is not None and obj.blocked_until > timezone.now()
 

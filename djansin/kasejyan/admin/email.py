@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.contrib import admin
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _t
@@ -18,7 +20,7 @@ class EmailAdmin(admin.ModelAdmin):
         "address",
         "user",
         "is_verified",
-        "is_blocked_display",
+        "is_blocked",
         "blocked_until",
         "created_at",
     )
@@ -106,14 +108,14 @@ class EmailAdmin(admin.ModelAdmin):
         return obj.verified_at is not None
 
     @admin.display(boolean=True, description=_t("Blocked"), ordering="blocked_until")
-    def is_blocked_display(self, obj: Email) -> bool:
+    def is_blocked(self, obj: Email) -> bool:
         """Whether the contact is currently blocked."""
         return obj.blocked_until is not None and obj.blocked_until > timezone.now()
 
     @admin.action(description=_t("Block selected emails for 15 minutes"))
     def block_for_15_minutes(self, request, queryset):
         """Temporarily block the selected emails for 15 minutes."""
-        blocked_until = timezone.now() + timezone.timedelta(minutes=15)
+        blocked_until = timezone.now() + timedelta(minutes=15)
         updated = queryset.update(blocked_until=blocked_until)
         self.message_user(
             request,
@@ -129,6 +131,3 @@ class EmailAdmin(admin.ModelAdmin):
             request,
             _t("%(count)d email(s) unblocked.") % {"count": updated},
         )
-
-    def get_queryset(self, request):
-        return super().get_queryset(request).select_related("user")

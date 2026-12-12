@@ -6,6 +6,8 @@ from djansin.kasejyan.models import Email, Phone, User
 
 
 class EmailInline(admin.StackedInline):
+    """Inline admin for the :class:`Email` contact linked to a user."""
+
     model = Email
     extra = 0
     max_num = 1
@@ -14,13 +16,23 @@ class EmailInline(admin.StackedInline):
         "address",
         "verified_at",
         "verification_code",
+        "code_purpose",
+        "code_use_attempts",
+        "code_expires_at",
+        "blocked_until",
+    )
+    readonly_fields = (
+        "verified_at",
+        "verification_code",
+        "code_purpose",
         "code_use_attempts",
         "code_expires_at",
     )
-    readonly_fields = ("verified_at",)
 
 
 class PhoneInline(admin.StackedInline):
+    """Inline admin for the :class:`Phone` contact linked to a user."""
+
     model = Phone
     extra = 0
     max_num = 1
@@ -29,14 +41,28 @@ class PhoneInline(admin.StackedInline):
         "number",
         "verified_at",
         "verification_code",
+        "code_purpose",
+        "code_use_attempts",
+        "code_expires_at",
+        "blocked_until",
+    )
+    readonly_fields = (
+        "verified_at",
+        "verification_code",
+        "code_purpose",
         "code_use_attempts",
         "code_expires_at",
     )
-    readonly_fields = ("verified_at",)
 
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
+    """Admin configuration for the :class:`User` model.
+
+    Includes inline Email and Phone contacts, and exposes the
+    verification and block state of each contact at a glance.
+    """
+
     list_display = (
         "username",
         "email_display",
